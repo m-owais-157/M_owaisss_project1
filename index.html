@@ -1,1 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Information Dashboard</title>
+<style>
+  :root {
+    --navy: #082b86;
+    --navy-deep: #061f63;
+    --ink: #17233d;
+    --muted: #65718a;
+    --line: #e5eaf4;
+    --surface: #ffffff;
+    --page: #f3f6fc;
+    --soft-blue: #eef3ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 34px 20px;
+    min-height: 100vh;
+    background: var(--page);
+    color: var(--ink);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .dashboard {
+    width: min(1180px, 100%);
+    margin: auto;
+    padding: clamp(20px, 4vw, 46px);
+    background: var(--surface);
+    border: 5px solid var(--navy);
+    outline: 5px solid var(--navy);
+    outline-offset: -17px;
+    border-radius: 28px;
+    box-shadow: 0 18px 55px rgba(8, 43, 134, .09);
+  }
+  .topbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 118px;
+    gap: 22px;
+    align-items: center;
+    margin: 18px 20px 38px;
+  }
+  .intro {
+    min-height: 112px;
+    padding: 20px 28px;
+    border: 4px solid var(--navy);
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .eyebrow {
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: .15em;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 7px;
+  }
+  h1 {
+    margin: 0;
+    color: var(--navy-deep);
+    font-size: clamp(23px, 3vw, 34px);
+    letter-spacing: -.04em;
+  }
+  .subtitle {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .brand-mark {
+    width: 118px;
+    height: 112px;
+    border: 4px solid var(--navy);
+    border-radius: 60px;
+    display: grid;
+    place-items: center;
+    color: var(--navy);
+    font-size: 54px;
+    font-weight: 800;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin: 0 20px 18px;
+  }
+  .card {
+    min-height: 290px;
+    padding: 25px 24px;
+    border: 4px solid var(--navy);
+    border-radius: 21px;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-number {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: var(--soft-blue);
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 16px;
+  }
+  h2 {
+    color: var(--navy-deep);
+    font-size: 19px;
+    margin: 0 0 9px;
+    letter-spacing: -.02em;
+  }
+  .card p {
+    margin: 0 0 17px;
+    color: var(--muted);
+    line-height: 1.55;
+    font-size: 14px;
+  }
+  .detail-list {
+    list-style: none;
+    padding: 0;
+    margin: auto 0 0;
+    display: grid;
+    gap: 12px;
+  }
+  .detail-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #34415c;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .detail-list li::before {
+    content: "";
+    flex: 0 0 7px;
+    height: 7px;
+    margin-top: 5px;
+    border-radius: 50%;
+    background: var(--navy);
+  }
+  .footer {
+    margin: 24px 20px 4px;
+    padding-top: 17px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .footer strong { color: var(--navy); }
+  @media (max-width: 780px) {
+    body { padding: 18px 12px; }
+    .dashboard { border-radius: 20px; padding: 22px 14px; }
+    .topbar { grid-template-columns: minmax(0, 1fr) 76px; gap: 12px; margin: 14px 10px 24px; }
+    .intro { min-height: 94px; padding: 14px 16px; border-radius: 17px; }
+    .brand-mark { width: 76px; height: 76px; font-size: 38px; }
+    .cards { grid-template-columns: 1fr; gap: 15px; margin: 0 10px; }
+    .card { min-height: 0; padding: 22px; }
+    .detail-list { margin-top: 4px; }
+    .footer { margin: 20px 10px 2px; flex-direction: column; }
+  }
+  @media (max-width: 390px) {
+    .topbar { grid-template-columns: minmax(0, 1fr) 62px; }
+    .brand-mark { width: 62px; height: 62px; font-size: 30px; }
+    .subtitle { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<main class="dashboard">
+  <header class="topbar">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow">Information centre</div>
+      <h1 id="page-title">Quick Information Guide</h1>
+      <p class="subtitle">A simple overview of the essentials, key details and next steps.</p>
+    </section>
+    <div class="brand-mark" aria-label="Reference">R</div>
+  </header>
+
+  <section class="cards" aria-label="Information sections">
+    <article class="card">
+      <div class="card-number">01</div>
+      <h2>Overview</h2>
+      <p>Start with the main idea. This section gives a short summary so readers can quickly understand the subject.</p>
+      <ul class="detail-list">
+        <li>Purpose and background</li>
+        <li>Who this information is for</li>
+        <li>What you should know first</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <div class="card-number">02</div>
+      <h2>Key Details</h2>
+      <p>Use this space for the most important facts, requirements or points that readers may need to refer back to.</p>
+      <ul class="detail-list">
+        <li>Important facts and figures</li>
+        <li>Requirements or resources</li>
+        <li>Dates, contacts or references</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <div class="card-number">03</div>
+      <h2>Next Steps</h2>
+      <p>Turn the information into action with a short, practical sequence of things to do next.</p>
+      <ul class="detail-list">
+        <li>Review the key information</li>
+        <li>Prepare what is required</li>
+        <li>Follow up or ask for help</li>
+      </ul>
+    </article>
+  </section>
+
+  <footer class="footer">
+    <span><strong>Quick Information Guide</strong> · Reference layout</span>
+    <span>Replace this sample copy with your own topic-specific information.</span>
+  </footer>
+</main>
+</body>
+</html>
 
